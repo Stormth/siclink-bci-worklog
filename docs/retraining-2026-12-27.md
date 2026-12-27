@@ -195,7 +195,7 @@ uniform 在两只鼠上都更差（最佳 37.50 / 29.48，平均 33.49）。**�
 ## 6. 下一步
 
 1. 若要检验我们自己的 Task-4 管线：用 weighted MBR 的最好 temp（本次为 2）`test=1 rep=20` 生成两只鼠各 300 张图，组装 30,800 行，官方 adapter check，然后在 08:00 后的额度提交。
-2. 但 validation 只是复现公开水平；要超过 110.87374，需要新方法。可试的方向来自最近论文：DiT/扩散 decoder、MEI 先验、temporal attention、test-time adaptation/synthetic-response 自训练等。
+2. 但 validation 只是复现公开水平；要超过 110.87374，需要新方法。后续 synthetic pool / full-cmap / union MBR 的验证结果见 [`survey-latest-methods.md`](survey-latest-methods.md)：最好 local 平均 35.97（mice1 union 41.64 + mice2 548k 30.29）。尚未 hidden 提交。
 3. 如果先把 T4-blank probe 提交，可测量实际 `mean(S1-3)` 与 S4；目前还没提交。
 
 ## 7. 复现命令（主要）

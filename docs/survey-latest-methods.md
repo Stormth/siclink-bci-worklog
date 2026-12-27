@@ -76,15 +76,20 @@ Sensorium-Viz 的结论是 synthetic-response augmentation 有显著收益；我
 
 **结果（已回读，343 check，5 repeats，weighted MBR temp=2）**：
 
-| 训练/候选规模 | mice1 OCF | mice2 OCF | 平均 |
+| 候选 pool | mice1 OCF | mice2 OCF | 平均 |
 |---|---:|---:|---:|
-| 288,102（旧）weighted MBR temp=2 | 38.55 | 30.33 | 34.44 |
-| **548,102（新）weighted MBR temp=2** | **39.28** | **30.29** | **34.79** |
-| Δ | +0.73 | −0.04 | **+0.35** |
+| 288,102（原 8101 base + synthetic） | 38.55 | 30.33 | 34.44 |
+| 548,102（110k/110k/40k → 220k/220k/80k） | 39.28 | 30.29 | 34.79 |
+| **569,923（full cmap + 220k/220k/80k）** | **40.54** | **29.48** | **35.01** |
+| **1,214,652（上述 pool 的 dedup union）** | **41.64** | **29.79** | **35.72** |
 
-- mice1 从 33.05→38.55 提升到 **33.29→39.28**；mice2 基本不变（25.98→30.33 变为 26.48→30.29）。
-- 这是局部 held-out validation（343 字符）结果，不能保证 hidden 600 novel glyph 同样提升；但 synthetic-scaling 方向有正向信号。
-- 下一步：若要提交，用 548k pool、weighted MBR temp=2、`test=1 rep=20` 生成 600 张 test 图，并做官方 adapter check；在 12-28 08:00 后的额度做 A/B。
+- 548k 相比 288k：mice1 +0.73，mice2 −0.04；平均 +0.35。
+- **full-cmap font base**：用 fontTools 读 SourceHan 的 29,953 个 CJK codepoint，成功渲染 29,922 个；去掉 2748 张与 training pictures 完全相同的图后，base = 29,922（2748 train + 27,174 font extras），再 `pool2` 生成 540k → 569,923 张。
+  - 在 343 check 上：**40.54 / 29.48**（average 35.01），相比 288k 的 34.44 有 +0.57；但 mice2 从 30.33 降到 29.48（可能 distractor 变多）。
+- **温度 sweep（548k）**：mice1 temp=2 最优（39.28），2.5→39.18，3→38.79，3.5→38.29；mice2 同样 temp=2 最优（30.29），2.5→29.32，3→28.61，3.5→27.51。**temp=2 保留。**
+- **union**：把 288k / 548k / 569k 三个 pool 按图像 bytes 去重，得到 1,214,652 unique images；对应的 e pred 也合并。MBR temp=2：start **35.72 / 26.60** → **41.64 / 29.79**（平均 **35.72**）。mice1 从 40.54 再升到 41.64；mice2 比 548k 的 30.29 略低。
+- **按 mouse 选 pool**：mice1 union 41.64 + mice2 548k 30.29 ⇒ 平均 **35.97**（local check）。注意这是在同一 343 check 上挑的，用 hidden 验证前不能把它当作真实提升。
+- 这些都是 local validation（343 held-out chars）结果，不能保证 hidden 600 novel glyph 同样提升。需要 test=1 生成 600 张图 + 提交确认。
 
 ---
 
@@ -117,7 +122,7 @@ Sensorium-Viz 的结论是 synthetic-response augmentation 有显著收益；我
 
 | 方法 | 可迁移性 | 成本 | 我们当前状态 |
 |---|---|---|---|
-| Synthetic practice pool 放大 / 更多 synthetic responses | 高（已做 288k→548k） | 30–60 min | **正在验证** |
+| Synthetic practice pool 放大 / full-cmap font / union | 高（已做 288k→548k→569k→1.21M） | 30–120 min | **local validation 35.97；待 hidden** |
 | MEIcoder 式 MEI prior / readin | 中高（small-data, 125/68 units） | 数小时 | 尚未开始 |
 | Temporal attention / 小波时序特征 | 中（需重训 response model） | 数小时 | 尚未开始 |
 | DiT / diffusion decoder | 中低（无坐标、64×64 汉字、算力） | 数小时–1 天 | 尚未开始 |

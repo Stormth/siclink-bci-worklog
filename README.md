@@ -76,7 +76,7 @@ S_final = (S1 + S2 + S3) / 3 + 0.5 * S4        (满分 150)
     - 即：**我们复现的 Task 4 validation 与公开解法基本相当**，没有确认到 hidden 上的新提升。
 - **practice-kind 权重是有用的**：`kinds=1,1,1,.5,.05,.1,.1,.1,0,0` 会给变体/重组候选较低权重；改成 uniform 的 MBR 结果更低（mice1 best 31.71→37.50；mice2 24.73→29.48）。没有找到靠改权重白捡的增益。
 - **更正（重要）**：在 12-27 的中途我们曾报告 best-practice 39.57 / 30.22，并把原因归给“public kinds 权重保守”。该数字是一个 **bug**：5-repeat check 的噪声协方差应使用 `noise²/5`，却误用了 `noise²/20`，导致 likelihood 过度自信、starting OCF 虚高。更正后 best-practice 为 33.05 / 25.98（与公开 33.2 / 24.9 一致），且 uniform 并不更好。详情见 [`docs/retraining-2026-12-27.md`](docs/retraining-2026-12-27.md) 的“更正”节。
-- **新方法尝试（12-27 晚）**：按 Sensorium-Viz（Advanced Science 2026）的 synthetic-response augmentation 思路，把 practice pool 从 288,102 放大到 **548,102**，在 343 check 上 weighted MBR temp=2 得到 **39.28 / 30.29**（平均 34.79），比 288k 的 34.44 高 +0.35（mice1 +0.73，mice2 −0.04）。这是 local validation 的初步正向信号，还未在 hidden 提交验证。详见 [`docs/survey-latest-methods.md`](docs/survey-latest-methods.md)。
+- **新方法尝试（12-27 晚，Sensorium-Viz 的 synthetic augmentation 思路）**：在 343 check（weighted MBR temp=2）上，practice pool 从 288,102 → 548,102 → full-cmap font 569,923 → dedup union 1,214,652 的 OCF 平均分别为 **34.44 / 34.79 / 35.01 / 35.72**。mice1 union 达 41.64；按 mouse 选 pool（mice1 union + mice2 548k）平均 **35.97**。都是 local validation，**未做 hidden 提交**；详见 [`docs/survey-latest-methods.md`](docs/survey-latest-methods.md)。
 - **失败的/被否定的路线** 也写进了 [`docs/negative_results.md`](docs/negative_results.md)：直接线性反演（14.6/12.7）、简单的 Hamming 近邻、不正确的 30,200 行提交、被比赛更新打乱的旧 T3 margin=0 等。
 
 ---
