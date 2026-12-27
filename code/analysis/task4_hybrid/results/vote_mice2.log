@@ -1,0 +1,8 @@
+2.7s mice2 big loaded 548102
+3.0s projected torch.Size([548102, 480])
+3.6s sample hybrid 2.0 mean confidence 0.0141 top kinds [87, 153, 0, 0, 18, 53, 23, 9]
+13.7s drawing 24 of 343
+29.5s drawing 144 of 343
+45.3s drawing 264 of 343
+59.8s hybrid top1 25.23552762581339 drawn 26.90378553834882 SE 0.6314014286888362
+59.9s saved vote_mice2_hybrid.npz

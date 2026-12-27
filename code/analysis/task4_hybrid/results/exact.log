@@ -1,0 +1,20 @@
+Using pictures2748_exact.npz with normalized top-64 probabilities
+T2  rows=5496  better=0  model-implied LB delta=0.0000000
+  mouse1 all  rows=2748  expected OCF=99.769  task loss share=10.33%
+  mouse1 pmax<0.5  rows=1  expected OCF=31.392  task loss share=1.12%
+  mouse2 all  rows=2748  expected OCF=97.993  task loss share=89.67%
+T3  rows=21984  better=79  model-implied LB delta=0.0005438
+  mouse1 all  rows=10992  expected OCF=96.608  task loss share=11.72%
+  mouse1 pmax<0.5  rows=294  expected OCF=43.363  task loss share=5.24%
+  mouse2 all  rows=10992  expected OCF=74.456  task loss share=88.28%
+  mouse2 pmax<0.5  rows=3267  expected OCF=41.360  task loss share=60.23%
+  mouse1 isolated  slots=7077  expected OCF=97.21  mouse loss share=52.93%
+  mouse1 previous missing  slots=1727  expected OCF=95.81  mouse loss share=19.39%
+  mouse1 next missing  slots=1719  expected OCF=96.38  mouse loss share=16.71%
+  mouse1 both missing  slots=420  expected OCF=93.35  mouse loss share=7.49%
+  mouse1 unclear  slots=49  expected OCF=73.51  mouse loss share=3.48%
+  mouse2 isolated  slots=7092  expected OCF=77.77  mouse loss share=56.19%
+  mouse2 previous missing  slots=1713  expected OCF=69.38  mouse loss share=18.67%
+  mouse2 next missing  slots=1709  expected OCF=69.93  mouse loss share=18.30%
+  mouse2 both missing  slots=434  expected OCF=60.19  mouse loss share=6.14%
+  mouse2 unclear  slots=44  expected OCF=54.39  mouse loss share=0.71%

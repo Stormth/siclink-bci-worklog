@@ -1,0 +1,8 @@
+8.6s mice1 union loaded 1214652
+9.2s projected torch.Size([1214652, 480])
+9.9s sample hybrid 2.0 mean confidence 0.0749 top kinds [28, 151, 0, 0, 35, 99, 25, 5]
+26.5s drawing 24 of 343
+46.6s drawing 144 of 343
+66.5s drawing 264 of 343
+84.2s hybrid top1 34.09790639107796 drawn 36.25574186742338 SE 0.8596791654996537
+84.3s saved vote_mice1_hybrid.npz

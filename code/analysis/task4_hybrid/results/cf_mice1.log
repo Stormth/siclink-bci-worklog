@@ -1,0 +1,24 @@
+11.8s mice1 union loaded 1214652
+12.3s projected torch.Size([1214652, 480])
+12.8s ref_K first choices [23, 136, 0, 0, 45, 110, 26, 3]
+12.8s ref_U first choices [5, 26, 0, 0, 108, 166, 35, 3]
+13.1s diag_K first choices [25, 150, 0, 0, 38, 97, 29, 4]
+13.1s diag_U first choices [3, 30, 0, 0, 122, 154, 30, 4]
+13.3s smooth_K first choices [25, 153, 0, 0, 34, 99, 28, 4]
+13.3s smooth_U first choices [4, 28, 0, 0, 120, 153, 34, 4]
+13.6s wide_K first choices [28, 146, 0, 0, 38, 96, 31, 4]
+13.6s wide_U first choices [4, 22, 0, 0, 119, 154, 40, 4]
+13.8s hybrid_K first choices [28, 151, 0, 0, 35, 99, 25, 5]
+13.9s hybrid_U first choices [4, 28, 0, 0, 123, 152, 31, 5]
+22.3s scoring
+24.8s ref_K OCF 33.0012 delta, SE 0.0 0.0
+24.8s ref_U OCF 31.7475 delta, SE -1.2537 0.4568
+24.8s diag_K OCF 33.8757 delta, SE 0.8745 0.5091
+24.8s diag_U OCF 32.2067 delta, SE -0.7945 0.5373
+24.8s smooth_K OCF 34.0558 delta, SE 1.0546 0.5094
+24.8s smooth_U OCF 32.3607 delta, SE -0.6405 0.5872
+24.8s wide_K OCF 33.22 delta, SE 0.2188 0.5128
+24.8s wide_U OCF 31.7479 delta, SE -1.2533 0.6034
+24.8s hybrid_K OCF 34.0979 delta, SE 1.0967 0.4913
+24.8s hybrid_U OCF 32.3629 delta, SE -0.6383 0.5664
+25.0s saved cf_mice1.npz

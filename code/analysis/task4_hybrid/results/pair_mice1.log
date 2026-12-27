@@ -1,0 +1,14 @@
+8.1s mice1 union loaded 1214652
+8.6s projected torch.Size([1214652, 480])
+9.1s sample ref 2.0 mean confidence 0.0877 top kinds [23, 136, 0, 0, 45, 110, 26, 3]
+9.4s sample hybrid 2.0 mean confidence 0.0749 top kinds [28, 151, 0, 0, 35, 99, 25, 5]
+23.3s drawing 24 of 343
+39.1s drawing 144 of 343
+54.8s drawing 264 of 343
+69.2s ref top1 33.00119763510116 drawn 35.029558456880316 SE 0.8692670493023731
+69.3s saved pair_mice1_ref.npz
+72.7s drawing 24 of 343
+88.4s drawing 144 of 343
+104.2s drawing 264 of 343
+118.4s hybrid top1 34.09790639107796 drawn 35.95107890611259 SE 0.8720552423815434
+118.6s saved pair_mice1_hybrid.npz

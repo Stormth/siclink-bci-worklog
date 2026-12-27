@@ -8,7 +8,9 @@
 >
 > Team：Huuuky（teamId 17657075）
 >
-> **最新状态（2026-12-27 20:40 北京）**：已生成 Day-28 Task-4 candidate（zip SHA `5336d615…`，官方 adapter check 通过），计划于 12-28 08:00 北京由 node03 自动提交；其 Task4 local validation 平均 **35.97**（mice1 union 41.64 + mice2 548k 30.29）。尚未有 hidden 结果。
+> **2026-12-27 21:10 北京更新**　[Task 4 五折交叉校准与候选投票](code/analysis/task4_hybrid/README.md)在 343 个留出字上将第一只鼠的两种子平均 OCF 从 **35.058 提高到 36.421（+1.363）**。第二只鼠保留原预测。新候选已通过格式检查，尚未提交 Kaggle。
+>
+> **Day 28 提交计划不变**　计划于 12-28 08:00 北京自动提交原候选（zip SHA `5336d615…`）。此前记录的 35.97 是两只鼠在同一批字上校准和评分的均值，不能与本轮第一只鼠的五折结果直接比较。
 
 这个仓库记录我们在 [SiClink Mouse Visual Reconstruction BCI Challenge](https://www.kaggle.com/competitions/siclink-mouse-visual-reconstruction-bci-challenge) 上从零开始到 110.87374 的完整工作过程：数据理解、建模、提交、公开解法的重建，以及 12 月 27 日开始的 Task 4 response model / practice-image 独立重训实验。
 
@@ -99,6 +101,7 @@ reports/
   daily/                           # Day-1 到 Day-21 的原始报告归档（不改写）
   submission_log_snapshot.md       # 提交日志快照（截至 2026-12-27）
 code/analysis/                     # 12-26/27 公开解法重建与验证的小脚本
+code/analysis/task4_hybrid/        # Task 4 交叉校准、投票重建、逐字分数与复现说明
 data/submissions.csv               # 机器可读提交历史
 ```
 
