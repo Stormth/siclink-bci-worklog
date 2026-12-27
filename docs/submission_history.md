@@ -147,8 +147,21 @@
 
 ### 4.2 12-27 独立重训的候选
 
-- 4 个 clean response model + 288,102 张 practice-image pool 的 held-out 验证已完成（见 [`retraining-2026-12-27.md`](retraining-2026-12-27.md)）。
-- **还没有新提交**；首轮 Task4 重训的 weighted MBR validation 已回读（38.55 / 30.33，平均 34.44，基本匹配公开作者 34.25），但没有确认 hidden 提升。下一步是先决定是否用 weighted MBR 生成 600 张 test 图，或用 T4-blank 探针。
+- 4 个 clean response model + practice-image pool 的 held-out 验证已完成（见 [`retraining-2026-12-27.md`](retraining-2026-12-27.md)）。
+- 在 343 check 上，weighted MBR 的 local OCF 从 288k pool 的 38.55/30.33（avg 34.44）逐步提高到 union pool 的 41.64/29.79（avg 35.72）；按 mouse 选 best（m1 union + m2 548k）为 41.64/30.29（avg 35.97）。详见 [`survey-latest-methods.md`](survey-latest-methods.md)。
+
+### 4.3 Day-28 Task-4 candidate（已生成，计划 2026-12-28 08:00 北京自动提交）
+
+- 文件名：`submission_day28_task4_m1union_m2big.zip`；本地：`siclink_day28_task4_m1union_m2big_submission.zip`
+- 大小：**8,587,538 B**；zip SHA-256：`5336d615d255a120e59d02a1c0557b0ce5401dd867b66237f90682017e5fc28e`
+- Task-4 解码图片 pixel SHA-256：`792299a1c48cf162602699230c5bdff747ebbf4fa62e0099b6a81907a4599d87`
+- 官方 adapter check：**30,800 valid 64×64 grayscale PNGs**（通过）
+- 构造：以 110.87374 提交（ref 60534280）的 T1–T3 不变，只替换 600 个 Task-4 行：
+  - mice1：**union pool 1,214,652**，weighted MBR temp=2
+  - mice2：**548k pool**，weighted MBR temp=2
+  - 参数：`M=300, shr=.5, rep=20, temp=2, steps=60, n=24, lr=.15, oof=0, test=1`
+- Local validation（343 check hold-out，5 repeats）：mice1 **41.64** / mice2 **30.29**，平均 **35.97**（此前公开作者 `final` validation 34.25）。注意是在同一 check 上选的 per-mouse pool，存在选择偏差。
+- **尚未提交**：今天（12-27 UTC）额度已用；node03 上有 `day28_auto_submit.py` 在 2026-12-28 00:00:20 UTC（08:00:20 北京）开始检查并提交。结果待回来补充。
 
 ---
 

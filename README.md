@@ -7,6 +7,8 @@
 > 当时排名 **59 / 693**；榜首 122.15550，Top10 门槛 118.94728。
 >
 > Team：Huuuky（teamId 17657075）
+>
+> **最新状态（2026-12-27 20:40 北京）**：已生成 Day-28 Task-4 candidate（zip SHA `5336d615…`，官方 adapter check 通过），计划于 12-28 08:00 北京由 node03 自动提交；其 Task4 local validation 平均 **35.97**（mice1 union 41.64 + mice2 548k 30.29）。尚未有 hidden 结果。
 
 这个仓库记录我们在 [SiClink Mouse Visual Reconstruction BCI Challenge](https://www.kaggle.com/competitions/siclink-mouse-visual-reconstruction-bci-challenge) 上从零开始到 110.87374 的完整工作过程：数据理解、建模、提交、公开解法的重建，以及 12 月 27 日开始的 Task 4 response model / practice-image 独立重训实验。
 
