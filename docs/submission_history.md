@@ -148,7 +148,7 @@
 ### 4.2 12-27 独立重训的候选
 
 - 4 个 clean response model + 288,102 张 practice-image pool 的 held-out 验证已完成（见 [`retraining-2026-12-27.md`](retraining-2026-12-27.md)）。
-- **还没有新提交**；需要等 SSH 隧道恢复、uniform-weight MBR 验证、并生成新的 600 张 Task-4 图之后才会考虑下一次提交。
+- **还没有新提交**；首轮 Task4 重训的 weighted MBR validation 已回读（38.55 / 30.33，平均 34.44，基本匹配公开作者 34.25），但没有确认 hidden 提升。下一步是先决定是否用 weighted MBR 生成 600 张 test 图，或用 T4-blank 探针。
 
 ---
 

@@ -115,9 +115,13 @@ python mbr.py mice1 avg poolx 1,1,1,1,1,1,1,1,1,1 best M=300 shr=.5 rep=5 temp=1
 
 - held-out set：`np.random.default_rng(9).permutation(2748)[:343]`（与公开 source 的 `hold=8` 同 split）
 - 训练所有 c0–c3 均留出该 343 个字符；`predict.py` 的 own/ridge 回归使用其余训练字符。`dec.data` 的 slope/H/noise 校准使用 held check 的 measured responses（与公开 rehearsal 协议相同），所以这个 343 结果不是完全不使用 check 标签的测试，而是“模型没有见过这些字符，但用其响应校准误差”。
-- `dec.data(m, 6, 'avg', 300, .5, None, False)`（在 `mbr.py`/`dec.py` 中）得到 `P`, `Y`, `H`, `noise` 等；likelihood 是 `P` 经 `H Hᵀ + diag(noise²/20)` 的白化。
+- `dec.data(m, 6, 'avg', 300, .5, None, False)`（在 `mbr.py`/`dec.py` 中）得到 `P`, `Y`, `H`, `noise` 等；likelihood 是 `P` 经 `H Hᵀ + diag(noise²/rep)` 的白化；`rep` 是 query 已平均的 trial 数——343 check 是 5 repeats（`/5`），hidden Task4 是 20 repeats（`/20`）。
 - OCF 用 `participant_package_en/src/ocf/score.py` 的 `score(...)`（GPU，batch 64）或 `ocfdiff.fast`；两者一致。
 - 这不是官方隐藏评估；它只用于我们内部的模型选择。
+
+## 6.1 一个已更正的 bug
+
+早期的 `code/analysis/t4_check_baseline.py` 在 5-repeat check 上误用了 `/20`，使 best-practice OCF 一度报为 39.57/30.22。正确应为 `/5`；修正后为 33.05/25.98，与公开作者的 33.2/24.9 相符。该脚本已修改，相关文档也已更正。
 
 ## 7. 重要检查点/哈希
 

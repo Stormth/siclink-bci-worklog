@@ -1,7 +1,9 @@
 # Task 4 response-model 重训记录（2026-12-27）
 
-> 状态：第一轮训练与 held-out 验证完成；部分 MBR 验证因 mu01 SSH 隧道中断尚未回读；还未生成实提交。
+> 状态：第一轮训练与 held-out 验证完成；weighted / uniform MBR 结果均已回读；还未生成最终 600 张图或新提交。
 > 所有数字均为 local validation 或对应日志；hidden Task 4 需另行提交确认。
+>
+> **更正（重要，2026-12-27 晚）**：本报告早期版本把 5-repeat check 的噪声写成 `noise²/20`（应为 `noise²/5`），从而报出 best-practice OCF 39.57 / 30.22、并错误地认为 uniform kinds 更好。修正后：weighted best-practice **33.05 / 25.98**，weighted MBR temp=2 **38.55 / 30.33**，uniform 更差。以下内容已更正。
 
 ## 0. 为什么重训
 
@@ -140,58 +142,61 @@ python predict.py poolx pc{i} c{i} 0
 
 ---
 
-## 5. Held-out 验证结果（343 characters）
+## 5. Held-out 验证结果（343 characters，已更正）
 
 与训练时相同 split：`np.random.default_rng(9).permutation(2748)[:343]`。用 `dec.data(mouse, 6, 'avg', M=300)`，`shr=.5`，然后用官方 OCF。候选池中排除 held 的 343 张图片。
 
-### 5.1 不乘 practice-kind 权重，直接 likelihood 选 best practice
+### 5.1 一个关键的 noise 归一化错误（已修）
 
-| 指标 | mice1 | mice2 | 平均 |
+Task-4 的 Gaussian likelihood / MBR 使用：
+
+```
+H Hᵀ + diag(noise² / rep)
+```
+
+其中 `rep` 是当前 query 已经平均的 trial 数。**343 check 是 5 repeats/字符，所以应使用 `noise²/5`**；只有 hidden Task-4 test（20 repeats）才是 `/20`。
+
+我们额外写的 `t4_check_baseline.py` 一度用了 `/20`，让 likelihood 过度自信：best-practice OCF 被虚高到 **39.57 (mice1) / 30.22 (mice2)**，看起来像“去掉 public kinds 先验就大赚”。改正为 `/5` 后，同样的 best-practice 是 **33.05 / 25.98**，正好接近公开作者报告的 **33.2 / 24.9**。先前结论不成立；仓库中的脚本已改回 `/5`。
+
+### 5.2 按公开 `final_g.sh` 的 kinds 权重 + MBR（正确结果）
+
+`K=1,1,1,.5,.05,.1,.1,.1,0,0`；`mbr.py` 参数 `M=300, shr=.5, rep=5, temp=1,2, steps=60, n=24, lr=.15, oof=0`，`start=best` 的初始图也在表里（均为官方 OCF）：
+
+| 阶段 | mice1 | mice2 | 平均 |
 |---|---:|---:|---:|
-| mean OCF | **39.574** | **30.224** | **34.899** |
-| median OCF | 35.786 | 26.666 | — |
-| 用到的 kind 分布 | `[23, 46, 0, 0, 89, 154, 27, 4, ...]` | `[17, 23, 0, 0, 117, 142, 36, 8, ...]` |  |
+| start=best（33.05 / 25.98） | 33.05 | 25.98 | 29.52 |
+| MBR temperature 1.0 | 37.58 | 30.29 | 33.94 |
+| **MBR temperature 2.0** | **38.55** | **30.33** | **34.44** |
+| 公开作者报告（best → final） | 33.2 → 38.0 | 24.9 → 30.5 | 34.25 |
 
-作为对比，公开作者的 validation 报告是：
+**结论：我们的 Task-4 复现 validation（34.44）与公开作者的最终 validation（34.25）基本一致。** 这是一个正确复现，而不是 free gain；hidden 是否更高未知。
 
-| 方法 | mice1 | mice2 |
+### 5.3 uniform kinds 的结果（对比，更差）
+
+`K=1,1,1,1,1,1,1,1,1,1`（不压变体/重组/随机笔画）：
+
+| 阶段 | mice1 | mice2 |
 |---|---:|---:|
-| Closest image of their practice set | 33.2 | 24.9 |
-| 最终 drawing network | 38.0 | 30.5 |
+| start=best | 31.71 | 24.73 |
+| MBR temperature 1.0 | 36.44 | **29.48** |
+| MBR temperature 2.0 | **37.50** | 28.82 |
 
-**我们单纯用 likelihood 的 best-practice** 已经达到 39.57 / 30.22；而且约 80–88% 的选中候选来自重组/变体（kind4–7）。这暗示公开 `final_g.sh` 的 `kinds` 权重（下述）可能压低了这些候选。
+uniform 在两只鼠上都更差（最佳 37.50 / 29.48，平均 33.49）。**公开的 kinds 先验是有用的**，没有找到靠改权重免费的改进。
 
-### 5.2 使用公开 `kinds` 权重时
+### 5.4 当前状态
 
-公开 `final_g.sh` 的：
-
-```
-K=1,1,1,.5,.05,.1,.1,.1,0,0
-```
-
-把 kind4 的候选权重降到 0.05，kind5–7 是 0.1。此时 `mbr.py` 的 `start=best` 在 mice1 上只能得 **33.05 OCF**，和公开报告的 33.2 很接近。
-
-随后 `mbr.py` 的 MBR（temp=1 / 2，steps=60，n=24，lr=.15，M=300，rep=5，oof=0）在 mice1 上：
-
-- temperature 1.0：start 33.05 → **37.58**
-- temperature 2.0：start 33.05 → **38.55**
-
-### 5.3 正在跑、尚未回读
-
-- 在 `K=1,1,1,1,1,1,1,1,1,1`（**uniform**，不压变体）下启动了两只鼠的 mbr 验证（GPUs 2,3；temp=1,2；其余同上）。
-- 这时 mu01 SSH 隧道于约 17:12 断开，尚未读取结果；进程应该还在 node03 上。
-- 此前 weighted mice2 的一个 mbr 进程因 `src` import 错误在 official scorer 处崩溃；重跑后在隧道恢复前也未回读。
-- 状态：**待验证，不是已确认的提升**。
+- 我们已有：clean response models c0–c3 → `e_*_avg` → 288k practice pool → likelihood → MBR validation。
+- 已达到公开作者的 validation 水平，但**尚无已确认的 hidden 提升**。
+- 还没有运行 `mbr.py ... test=1` 生成 600 张最终图；下一提交前需要先做这件事。
+- **尚未提交**任何 12-27 的新 Task-4 候选，最佳仍为 110.87374。
 
 ---
 
 ## 6. 下一步
 
-1. SSH 恢复后读取 uniform-K MBR 的 check OCF，确认是否随 unweighted best-practice 一起提升。
-2. 选择最好的 `temp`（公开最终是 mice2=2，mice1=3.5；我们可能按 validation 重新选）。
-3. 用 `mbr.py ... test=1 rep=20` 生成两只鼠各 300 张新 Task-4 图（共 600），组装 30,800 行，并通过官方 adapter。
-4. 在 2026-12-28 08:00（北京）后的额度提交验证；只有 Public LB 超过 110.87374 才更新最佳。
-5. 若 uniform-MBR 不如 baseline，至少也可提交 unweighted best-practice 候选做 A/B；它已有 held-out 的 **39.57 / 30.22** 作为依据。
+1. 若要检验我们自己的 Task-4 管线：用 weighted MBR 的最好 temp（本次为 2）`test=1 rep=20` 生成两只鼠各 300 张图，组装 30,800 行，官方 adapter check，然后在 08:00 后的额度提交。
+2. 但 validation 只是复现公开水平；要超过 110.87374，需要新方法。可试的方向来自最近论文：DiT/扩散 decoder、MEI 先验、temporal attention、test-time adaptation/synthetic-response 自训练等。
+3. 如果先把 T4-blank probe 提交，可测量实际 `mean(S1-3)` 与 S4；目前还没提交。
 
 ## 7. 复现命令（主要）
 

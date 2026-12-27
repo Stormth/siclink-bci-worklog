@@ -14,7 +14,7 @@ for m in ('mice1','mice2'):
     held=d['held']; p=np.load(T/'poolx.npz'); img=p['images']; kind=p['kind']
     ok=np.ones(len(img),bool); ok[held]=False
     H=d['H'].astype('f8'); noise=d['noise'].astype('f8')
-    Sg=H@H.T+np.diag(noise**2/20)
+    Sg=H@H.T+np.diag(noise**2/5)
     L=np.linalg.cholesky(np.linalg.inv(Sg))
     Q=d['Y'][held].astype('f4'); P=d['P'].astype('f4')
     a=Q@L; b=P@L

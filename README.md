@@ -70,8 +70,12 @@ S_final = (S1 + S2 + S3) / 3 + 0.5 * S4        (满分 150)
   - 直接 hard-train session6（8 seeds）→ held-out 新 session explained 接近 0 / 负数；
   - 用 recordings 1–4 的 measured response 生成 **cleaned session6 targets** 后 → 4 seeds 达到 **0.439–0.443 (mice1) / 0.499–0.510 (mice2)**；
   - 加上 per-model ridge/own 融合 → **0.463–0.464 / 0.528–0.532**；
-  - 在 288,102 张 practice image 上，**不乘公开脚本的类型权重**、直接按 likelihood 取最优候选，343 字符 held-out OCF 为 **39.57 (mice1) / 30.22 (mice2)**。作为参照，公开解法自己汇报的 held-out 最终 drawing 约为 38.0 / 30.5。这是一个值得在下一提交中验证的线索，**但尚未在 hidden Task 4 上验证**。
-- **公开 `final_g.sh` 的 practice-kind 权重可能是保守配置**：其 `kinds=1,1,1,.5,.05,.1,.1,.1,0,0` 会在似然里把变体、重组、随机笔画候选的权重压到 0.05–0.1。我们同样的模型在 mice1 上，按该权重的最佳实践图只有 **33.05 OCF**，去掉该先验后是 **39.57**。这可能是公开解法留下的一点余量。
+  - 在 288,102 张 practice image 上，按公开 `final_g.sh` 的 `kinds=1,1,1,.5,.05,.1,.1,.1,0,0` 先验和 MBR，343 字符 held-out OCF：
+    - best-practice start：**33.05 / 25.98**（公开作者报告分别为 33.2 / 24.9）
+    - MBR temp=2：**38.55 / 30.33**（平均 34.44；公开作者报告最终 drawing 为 38.0 / 30.5）
+    - 即：**我们复现的 Task 4 validation 与公开解法基本相当**，没有确认到 hidden 上的新提升。
+- **practice-kind 权重是有用的**：`kinds=1,1,1,.5,.05,.1,.1,.1,0,0` 会给变体/重组候选较低权重；改成 uniform 的 MBR 结果更低（mice1 best 31.71→37.50；mice2 24.73→29.48）。没有找到靠改权重白捡的增益。
+- **更正（重要）**：在 12-27 的中途我们曾报告 best-practice 39.57 / 30.22，并把原因归给“public kinds 权重保守”。该数字是一个 **bug**：5-repeat check 的噪声协方差应使用 `noise²/5`，却误用了 `noise²/20`，导致 likelihood 过度自信、starting OCF 虚高。更正后 best-practice 为 33.05 / 25.98（与公开 33.2 / 24.9 一致），且 uniform 并不更好。详情见 [`docs/retraining-2026-12-27.md`](docs/retraining-2026-12-27.md) 的“更正”节。
 - **失败的/被否定的路线** 也写进了 [`docs/negative_results.md`](docs/negative_results.md)：直接线性反演（14.6/12.7）、简单的 Hamming 近邻、不正确的 30,200 行提交、被比赛更新打乱的旧 T3 margin=0 等。
 
 ---

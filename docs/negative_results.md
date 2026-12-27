@@ -34,8 +34,8 @@
 ### 其他未采用
 
 - 尝试 `answers_task4` 的 further ensemble / blending / 像素 OCF 调整：缺少独立 validation，无足够证据，不做无依据提交。
-- uniform MBR 和 weighted mice2 MBR 因 SSH 中断没有回读结果；不能声称有效。
-- 公开 `final_g.sh` 的 kinds 权重：我们没有完全照搬，因为 held-out 验证显示未加权 strongly better；但必须用新提交验证 hidden。
+- 公开 `final_g.sh` 的 kinds 权重：final 回读后，weighted MBR 达 38.55 / 30.33，uniform 只有 37.50 / 29.48，所以公开权重是有用的，不能去掉。
+- **noise 归一化错误（已修）**：5-repeat check 曾错误地用 `noise²/20`，得到虚高的 best-practice 39.57 / 30.22。正确使用 `noise²/5` 后是 33.05 / 25.98；该“未加权大幅优于公开”的结论作废。
 
 ## 早期 T1–T3 的未采用结果
 
@@ -52,9 +52,9 @@
 
 ## 反证/未确认
 
-- 我们的 unweighted best-practice validation OCF **39.57 / 30.22** 高于公开 validation 的 38.0/30.5；但这不是 hidden score：
+- 在修正 noise 归一化后，我们的 weighted MBR validation 为 **38.55 / 30.33**（平均 34.44），与公开作者的 final validation **38.0 / 30.5**（平均 34.25）基本一致；这不是一个已确认的 hidden 提升。
   - 只用了 343 check chars 的 held-out 协议；
-  - 公开的 validation 可能在不同的 practice subset/weight 下测得；
-  - 还没有在 hidden 600 novel glyphs 上提交验证。
+  - 还没在 hidden 600 novel glyphs 上提交验证；
+  - 先前出现的 “unweighted best 39.57 / 30.22” 是 noise/20 的 bug 值，已作废。
 - 唯一在 hidden 上确认的 Task 4 数字是公开解法复现：110.87374 的 0.5×S4 约 17 分；S4 本身未由我们自己的探针直接测量（T4-blank probe 已准备但未提交）。
 - 110.87 的 T1/T2/T3 精确拆分是推断，不是官方给出；不要把它当作已测量事实。

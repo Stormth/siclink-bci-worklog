@@ -110,14 +110,19 @@ S_final = (S1 + S2 + S3) / 3 + 0.5 * S4     (满分 150)
 - **practice image pool**：2748 training pictures + 5353 SourceHan font extras（我们渲染了 8099 个 table chars；6 个出现 Pillow raster overflow 的字符被跳过）+ 由公开 `pool2.py` 生成的 110k 变形、110k 半字重组、40k 三字重组、20k 随机笔画；共 **288,102** 张。另确认字体 extra 与训练/check 的最小 binary Hamming 距离为 77（不存在直接近邻泄露）。
 - **held-out 验证**：343 个 check 字符（`np.random.default_rng(9).permutation(2748)[:343]`，与公开 split 相同），用官方 OCF 评估；不使用 check 标签进入模型训练，只用于 likelihood 的 slope/error 校准（与公开 rehearsal 协议一致）。
 
-**验证数值**（5 repeats/字符，官方 OCF）：
+**验证数值**（5 repeats/字符，官方 OCF；5-repeat check 的 noise 用 `/5`，不是 `/20`）：
 
 | 方法 | mice1 | mice2 | 平均 |
 |---|---:|---:|---:|
-| 公开 author 的 "closest practice image"（它们 `kinds` 权重） | 33.05 | — | — |
+| 公开 author 的 "closest practice image"（报告值） | 33.2 | 24.9 | 29.05 |
+| **我们的 weighted best-practice start** | **33.05** | **25.98** | **29.52** |
+| MBR temp=1 | 37.58 | 30.29 | 33.94 |
+| MBR temp=2（推荐） | **38.55** | **30.33** | **34.44** |
 | 公开 author 的最终 drawing（报告值） | 38.0 | 30.5 | 34.25 |
-| **我们的 unweighted best-practice（无 drawing）** | **39.57** | **30.22** | **34.90** |
-| 我们的 uniform MBR | 待验证（SSH 中断） | 待验证 | — |
+| uniform kinds 的 MBR（对比） | 37.50 | 29.48 | 33.49 |
+| ~~invalid: 错用 noise²/20 的 best-practice~~ | ~~39.57~~ | ~~30.22~~ | — |
+
+正确设置下，我们的 MBR 复现与公开作者 validation（34.25）基本一致：temperature=2 时 **34.44**。`kinds` 权重是有效的：uniform 的 MBR 反而更差。
 
 > 重要限定：这些是 343 个 held-out 字符上的 **local validation**。hidden Task 4 是另外 600 个 novel glyphs，不能用本地验证代替隐藏分数；必须提交才能确认。
 
@@ -126,7 +131,7 @@ S_final = (S1 + S2 + S3) / 3 + 0.5 * S4     (满分 150)
 ## 6. 公式速查
 
 - Sinkhorn：对 score 矩阵 `S`，迭代 `P ← exp(S/τ)` 后 row normalize、column normalize。
-- Gaussian likelihood（公开 Task4 的 best-practice 阶段）：`ll = −0.5||ℓ(y)−ℓ(μ_j)||²`，其中 `ℓ` 是用 `H`（模型误差协方差）和 `noise²/20` 构造的 Cholesky 白化。
+- Gaussian likelihood（公开 Task4 的 best-practice 阶段）：`ll = −0.5||ℓ(y)−ℓ(μ_j)||²`，其中 `ℓ` 是用 `H`（模型误差协方差）和 `noise²/rep` 构造的 Cholesky 白化；`rep` 是实际平均的 trial 数（5-repeat check → `/5`；hidden test 20 repeats → `/20`）。
 - MBR：`argmax_j Σ_c P(c|y) OCF(j,c)`。
 - 官方 OCF：`ocf.score.score(pred, target)`；我们本地评估一律用它，而不是只靠 contour proxy。
 - T3-black probe：`S3 = 3*(52.70033 − 45.78372) = 20.74983`。
