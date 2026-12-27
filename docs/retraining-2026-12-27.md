@@ -196,6 +196,7 @@ uniform 在两只鼠上都更差（最佳 37.50 / 29.48，平均 33.49）。**�
 
 1. 若要检验我们自己的 Task-4 管线：用 weighted MBR 的最好 temp（本次为 2）`test=1 rep=20` 生成两只鼠各 300 张图，组装 30,800 行，官方 adapter check，然后在 08:00 后的额度提交。
 2. 但 validation 只是复现公开水平；要超过 110.87374，需要新方法。后续 synthetic pool / full-cmap / union MBR 的验证结果见 [`survey-latest-methods.md`](survey-latest-methods.md)：最好 local 平均 35.97（mice1 union 41.64 + mice2 548k 30.29）。尚未 hidden 提交。
+3. **方法学提醒**：上述 343 check 的斜率/H/noise 也在同一批 check 上拟合；五折交叉校准后的对照值明显更低（m1 union 41.64→35.03；新 hybrid 36.26，m2 26.87）。所以 35.97 不能直接当作 hidden 预期。见 [`code/analysis/task4_hybrid/README.md`](../code/analysis/task4_hybrid/README.md)。
 3. 如果先把 T4-blank probe 提交，可测量实际 `mean(S1-3)` 与 S4；目前还没提交。
 
 ## 7. 复现命令（主要）

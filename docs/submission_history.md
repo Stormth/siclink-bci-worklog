@@ -161,13 +161,15 @@
   - mice2：**548k pool**，weighted MBR temp=2
   - 参数：`M=300, shr=.5, rep=20, temp=2, steps=60, n=24, lr=.15, oof=0, test=1`
 - Local validation（343 check hold-out，5 repeats）：mice1 **41.64** / mice2 **30.29**，平均 **35.97**（此前公开作者 `final` validation 34.25）。注意是在同一 check 上选的 per-mouse pool，存在选择偏差。
-- **尚未提交**：今天（12-27 UTC）额度已用；node03 上有 `day28_auto_submit.py` 在 2026-12-28 00:00:20 UTC（08:00:20 北京）开始检查并提交。结果待回来补充。
+- **原计划 2026-12-28 08:00 北京自动提交**（`day28_auto_submit.py`）。但 12-27 21:54 北京已将自动提交切换到 4.4 的 Codex hybrid 候选（原脚本已停用）；本 zip 保留作为 offline fallback。
+- 仍未提交；结果待回来补充。
 
 ### 4.4 Task 4 交叉校准与投票候选（2026-12-27 21:10 北京，未提交）
 
 - `submission_t4_m1_hybrid_vote.zip` 共 8,691,025 字节，SHA-256 为 `ee6ef097f62dac00c32802a5577d398b733c9306e4f3029e91793611cbd36d36`。官方 adapter 验证了全部 30,800 张 64×64 灰度 PNG。
-- 相比 4.3 的原候选，只改动第一只鼠的 300 行。其余 30,500 行保持不变，原定自动提交仍使用 4.3 的文件。
-- [实验记录和逐字得分](../code/analysis/task4_hybrid/README.md)中，第一只鼠的五折交叉校准结果在两个采样种子下分别提高 1.226 和 1.500 OCF。打包使用种子 0。尚无榜单分数。
+- 相比 4.3 的原候选，只改动第一只鼠的 300 行；其余 30,500 行保持不变（已独立重开 zip 核对 T1–T3 = 0 行变化、mice2 = 0 行变化）。
+- **现已选为 12-28 08:00 北京自动提交目标**：node03 上新的 `day28_hybrid_auto_submit.py` 会在 00:00:20 UTC 检查并提交此文件；旧的 `day28_auto_submit.py`（指向 4.3）已停用。
+- [实验记录和逐字得分](../code/analysis/task4_hybrid/README.md)中，第一只鼠的五折交叉校准结果在两个采样种子下分别提高 1.226 和 1.500 OCF；对同批字跨种子配对 bootstrap 的 95% 区间为 +0.577 至 +2.145。完整对照下（m1 五折 + m2 原预测）两种子均值从 35.058 提高到 36.421。打包使用种子 0。尚无榜单分数。
 
 ---
 

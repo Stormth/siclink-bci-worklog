@@ -10,7 +10,7 @@
 >
 > **2026-12-27 21:10 北京更新**　[Task 4 五折交叉校准与候选投票](code/analysis/task4_hybrid/README.md)在 343 个留出字上将第一只鼠的两种子平均 OCF 从 **35.058 提高到 36.421（+1.363）**。第二只鼠保留原预测。新候选已通过格式检查，尚未提交 Kaggle。
 >
-> **Day 28 提交计划不变**　计划于 12-28 08:00 北京自动提交原候选（zip SHA `5336d615…`）。此前记录的 35.97 是两只鼠在同一批字上校准和评分的均值，不能与本轮第一只鼠的五折结果直接比较。
+> **Day 28 提交已切换**　已将 12-28 08:00 北京的自动提交目标从原候选切换到本 hybrid 候选：`submission_t4_m1_hybrid_vote.zip`（SHA `ee6ef097…`，8,691,025 B，30,800 行，adapter check 通过）。原 Day-28 候选保留作 offline fallback。此前 35.97 是同一批 check 上校准并评分的值，不能与本轮五折结果直接比较。
 
 这个仓库记录我们在 [SiClink Mouse Visual Reconstruction BCI Challenge](https://www.kaggle.com/competitions/siclink-mouse-visual-reconstruction-bci-challenge) 上从零开始到 110.87374 的完整工作过程：数据理解、建模、提交、公开解法的重建，以及 12 月 27 日开始的 Task 4 response model / practice-image 独立重训实验。
 
