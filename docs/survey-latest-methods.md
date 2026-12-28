@@ -91,6 +91,8 @@ Sensorium-Viz 的结论是 synthetic-response augmentation 有显著收益；我
 - **按 mouse 选 pool**：mice1 union 41.64 + mice2 548k 30.29 ⇒ 平均 **35.97**（local check）。注意这是在同一 343 check 上挑的，用 hidden 验证前不能把它当作真实提升。
 - 这些都是 local validation（343 held-out chars）结果，不能保证 hidden 600 novel glyph 同样提升。需要 test=1 生成 600 张图 + 提交确认。
 
+> **Day-28 提交结果（2026-12-28 08:00 北京）**：hybrid 候选 Public LB **109.52413**（ref 60582522），比 110.87374 低 1.34961。T1–T3 未变，`ΔS4=2×Δ= −2.699`，约等于 cross-fit 预期的 −2.7；说明 five-fold 交叉验证的绝对值可信，而表格里同批 check 校准的 35.97/41.64 不能作为 hidden 预期。
+>
 > **方法学提醒（2026-12-27 21:10 北京，Codex 交叉校准复核）**：上面表格里的 local validation 数字，其斜率/误差协方差/噪声都在同一批 343 check 上估计后又在同一批上打分，会偏高。对校准量做五折交叉拟合后，m1 `union` 的对照值从 41.64 降到 35.03；新的跨折校准 + 后验投票把 m1 从 35.03 提高到 36.26（两种子均值 35.06→36.42）。**跨协议数字不能直接相减**；详见 [`code/analysis/task4_hybrid/README.md`](../code/analysis/task4_hybrid/README.md) 与 [`submission_history.md`](submission_history.md) 4.4。
 
 ---

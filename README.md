@@ -1,6 +1,6 @@
 # SiClink Mouse Visual Reconstruction BCI Challenge — Team Huuuky 工作记录
 
-> **状态快照：2026-12-27（Asia/Shanghai）**。Kaggle 榜单、公开 notebook 和数据会随时间变化；文中数字均标明观测时间。
+> **状态快照：2026-12-28（Asia/Shanghai）**。Kaggle 榜单、公开 notebook 和数据会随时间变化；文中数字均标明观测时间。
 >
 > **当前最佳 Public LB：`110.87374`** — Kaggle ref `60534280`，2026-12-27 03:49:58 UTC 提交，30,800 行。
 >
@@ -10,7 +10,11 @@
 >
 > **2026-12-27 21:10 北京更新**　[Task 4 五折交叉校准与候选投票](code/analysis/task4_hybrid/README.md)在 343 个留出字上将第一只鼠的两种子平均 OCF 从 **35.058 提高到 36.421（+1.363）**。第二只鼠保留原预测。新候选已通过格式检查，尚未提交 Kaggle。
 >
-> **Day 28 提交已切换**　已将 12-28 08:00 北京的自动提交目标从原候选切换到本 hybrid 候选：`submission_t4_m1_hybrid_vote.zip`（SHA `ee6ef097…`，8,691,025 B，30,800 行，adapter check 通过）。原 Day-28 候选保留作 offline fallback。此前 35.97 是同一批 check 上校准并评分的值，不能与本轮五折结果直接比较。
+> **Day 28 提交结果（2026-12-28 08:00 北京）**　hybrid 候选自动提交成功，ref **60582522**，Public LB **109.52413**，比当前最佳 110.87374 **低 1.34961**。因此最佳仍是 **110.87374**（ref 60534280）；当前排名 **76 / 711**（顶部 127.79923，Top10 门槛 120.80700）。
+>
+> 新提交的 T1–T3 不变，只改了 600 个 Task 4 行；所以 `ΔS4 = 2 × (−1.34961) = −2.69922`。这与事先的五折交叉验证 31.57（对手方案自身小基线 30.95 +1.23 后）基本吻合；与公开 110.87 的 hidden T4（约34.4）相比，我们自己的 response-model/MBR 管线仍低约2.7 OCF。此前按 35.97 或 41.64 外推的 +0.3 不成立（那些是同批 check 校准的高估值，且对照不是 34.4 的公开基线）。
+>
+> 更好的「同批 check 高估」说明见 `docs/survey-latest-methods.md`；该次提交重用了 Day-28 的原 mice2（548k MBR）和 Codex 的 cross-fitted mice1。
 
 这个仓库记录我们在 [SiClink Mouse Visual Reconstruction BCI Challenge](https://www.kaggle.com/competitions/siclink-mouse-visual-reconstruction-bci-challenge) 上从零开始到 110.87374 的完整工作过程：数据理解、建模、提交、公开解法的重建，以及 12 月 27 日开始的 Task 4 response model / practice-image 独立重训实验。
 

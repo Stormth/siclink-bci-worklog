@@ -7,3 +7,4 @@ submitted_utc,kaggle_ref,rows,public_lb,role,description
 2026-12-25 05:44:59,60429308,30200,63.23343,scored,"Day20 Task3 Round10.4 stack; T3 OOF 26.1591"
 2026-12-26 04:34,60479506,30800,67.88622,scored,"Task4 DDPM starter (session6, 10 epochs); T4~9.31"
 2026-12-27 03:49:58,60534280,30800,110.87374,best,"moranzavdi all-four-tasks presentation-order + Task4 solution rebuild"
+2026-12-28 00:00:25,60582522,30800,109.52413,scored,"Day28 Codex-hybrid Task4: cross-fit vote m1 + 548k MBR m2; did not beat 110.87"
